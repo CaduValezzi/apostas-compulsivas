@@ -1,0 +1,110 @@
+{
+    "info": {
+        "name": "Guardião de Apostas API",
+        "_postman_id": "12345-abcde-67890-fghij",
+        "description": "Collection para testar os endpoints do projeto Guardião de Apostas",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Apostadores",
+            "item": [
+                {
+                    "name": "Criar Apostador",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"nome\": \"João Silva\",\n    \"email\": \"joao@email.com\",\n    \"cpf\": \"12345678901\",\n    \"dataNascimento\": \"1990-01-01\",\n    \"nivelRisco\": \"BAIXO\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:8080/apostadores",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "port": "8080",
+                            "path": ["apostadores"]
+                        }
+                    }
+                },
+                {
+                    "name": "Listar Apostadores",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "http://localhost:8080/apostadores",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "port": "8080",
+                            "path": ["apostadores"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Apostas",
+            "item": [
+                {
+                    "name": "Criar Aposta",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"valor\": 100.5,\n    \"dataHora\": \"2025-09-21T20:30:00\",\n    \"resultado\": \"DERROTA\",\n    \"apostador\": 1 \n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:8080/apostas",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "port": "8080",
+                            "path": ["apostas"]
+                        }
+                    }
+                },
+                {
+                    "name": "Listar Apostas",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "http://localhost:8080/apostas",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "port": "8080",
+                            "path": ["apostas"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Recursos de Apoio",
+            "item": [
+                {
+                    "name": "Listar Recursos",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "http://localhost:8080/recursos",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "port": "8080",
+                            "path": ["recursos"]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
