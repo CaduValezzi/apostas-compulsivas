@@ -62,7 +62,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n    \"valor\": 100.5,\n    \"dataHora\": \"2025-09-21T20:30:00\",\n    \"resultado\": \"DERROTA\",\n    \"apostador\": 1 \n}"
+                            "raw": "{\n    \"valor\": 100,\n    \"dataHora\": \"2025-09-21T20:30:00\",\n    \"resultado\": \"DERROTA\",\n    \"apostadorId\": 1 \n}"
                         },
                         "url": {
                             "raw": "http://localhost:8080/apostas",

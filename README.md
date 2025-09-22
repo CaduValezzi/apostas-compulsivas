@@ -1,4 +1,4 @@
-# Guardião de Apostas 🎲
+# Guardião de Apostas 
 
 ## Descrição do Projeto
 O **Guardião de Apostas** é uma API desenvolvida em **Spring Boot** para gerenciamento de apostas e apostadores,
@@ -13,7 +13,6 @@ e uso de DTOs, enums e migrações de banco de dados.
 - **Spring Data JPA**
 - **H2** 
 - **Flyway**
-- **Lombok**
 - **Maven**
 - **JUnit 5**
 
@@ -29,9 +28,9 @@ e uso de DTOs, enums e migrações de banco de dados.
    ```
 
 2. Rodar as migrações e iniciar a aplicação:
-   ```bash
-   mvn spring-boot:run
-   ```
+
+    Rodar a classe `GuardiaoDeApostasApplication`
+
 
 3. A API estará disponível em:
    ```
@@ -77,8 +76,11 @@ spring.jpa.hibernate.ddl-auto=update
 
   {
     "nome": "João Silva",
-    "email": "joao@email.com"
-  }
+    "email": "joao@email.com",
+    "cpf": "12345678901",
+    "dataNascimento": "1990-01-01",
+    "nivelRisco": "BAIXO"
+  } 
   ```
 
    Resposta:
@@ -86,7 +88,8 @@ spring.jpa.hibernate.ddl-auto=update
   {
     "id": 1,
     "nome": "João Silva",
-    "email": "joao@email.com"
+    "email": "joao@email.com",
+    "nivelRisco": "SEM_RISCO"
   }
   ```
 
@@ -99,11 +102,12 @@ spring.jpa.hibernate.ddl-auto=update
   ```json
   [
     {
-      "id": 1,
-      "nome": "João Silva",
-      "email": "joao@email.com"
+        "id": 1,
+        "nome": "João Silva",
+        "email": "joao@email.com",
+        "nivelRisco": "SEM_RISCO"
     }
-  ]
+  ] 
   ```
 
 ---
@@ -115,19 +119,21 @@ spring.jpa.hibernate.ddl-auto=update
   Content-Type: application/json
 
   {
-    "valor": 100.0,
-    "apostadorId": 1
+    "valor": 100.5,
+    "dataHora": "2025-09-21T20:30:00",
+    "resultado": "DERROTA",
+    "apostadorId": 1 
   }
   ```
 
    Resposta:
   ```json
   {
-    "id": 10,
-    "valor": 100.0,
-    "resultado": "AGUARDANDO",
-    "nivelRisco": "BAIXO"
-  }
+    "id": 1,
+    "valor": 100.5,
+    "dataHora": "2025-09-21T20:30:00",
+    "resultado": "DERROTA"
+  } 
   ```
 
 - **Listar Apostas**
@@ -139,23 +145,44 @@ spring.jpa.hibernate.ddl-auto=update
   ```json
   [
     {
-      "id": 10,
-      "valor": 100.0,
-      "resultado": "AGUARDANDO",
-      "nivelRisco": "BAIXO"
+        "id": 1,
+        "valor": 100.50,
+        "dataHora": "2025-09-21T20:30:00",
+        "resultado": "DERROTA"
     }
   ]
   ```
-
 ---
+Recursos de Apoio
 
-## Testes
-Rodar os testes automatizados:
-```bash
-mvn test
+- **Listar**
+-   ```http
+GET /apostas
+  ```
+
+```json
+[
+    {
+        "id": 1,
+        "titulo": "Jogadores Anônimos do Brasil",
+        "descricao": "Irmandade de pessoas que compartilham suas experiências, forças e esperanças, a fim de resolver seu problema comum e ajudar outros a se recuperarem do problema de jogo.",
+        "link": "https://www.jogadoresanonimos.org.br/",
+        "telefone": null
+    },
+    {
+        "id": 2,
+        "titulo": "Centro de Valorização da Vida (CVV)",
+        "descricao": "Oferece apoio emocional e prevenção do suicídio, atendendo voluntária e gratuitamente todas as pessoas que querem e precisam conversar, sob total sigilo por telefone, email e chat 24 horas todos os dias.",
+        "link": "https://www.cvv.org.br/",
+        "telefone": "188"
+    }
+]
 ```
-
 ---
 
-## Autor
-Projeto desenvolvido como parte da disciplina de Arquitetura e Desenvolvimento de APIs.
+## Integrantes
+- RM551059 | Cassio Valezzi
+- RM98215 | Gabriel Antony Cadima Ciziks
+- RM98169 | Lucca Sabatini Tambellini
+- RM550781 | Sabrina Flores Morais
+

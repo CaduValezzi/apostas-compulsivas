@@ -41,20 +41,15 @@ public class Aposta {
         return valor;
     }
 
-    public void setValor(BigDecimal valor) {
-        this.valor = valor;
-    }
-
     public LocalDateTime getDataHora() {
         return dataHora;
     }
 
+    public ResultadoAposta getResultado() {
+        return resultado;}
+
     public void setDataHora(LocalDateTime dataHora) {
         this.dataHora = dataHora;
-    }
-
-    public ResultadoAposta getResultado() {
-        return resultado;
     }
 
     public void setResultado(ResultadoAposta resultado) {
@@ -69,7 +64,8 @@ public class Aposta {
         this.apostador = apostador;
     }
 
-    public void setValor(Double valor) {
+    public void setValor(BigDecimal valor) {
+        this.valor = valor;
     }
 
     public void setResultado(String resultado) {
